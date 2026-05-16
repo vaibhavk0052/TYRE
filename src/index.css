@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #E41B13;
+  --color-secondary: #FFCD00;
+  --color-app-dark: #1A1A1A; /* Text Color */
+  --color-app-light: #FFFFFF; /* Page Background */
+  --color-app-accent: #F8F9FA; /* Section Background */
+}
+
+@layer base {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-app-light);
+    color: var(--color-app-dark);
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24 px-4 sm:px-10 md:px-12 lg:px-24;
+  }
+  
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    @apply font-bold py-3 px-8 rounded-md transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-app-dark);
+  }
+  
+  .btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-app-dark);
+    @apply font-bold py-3 px-8 rounded-md transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-app-dark);
+    color: white;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-8 rounded-md transition-all duration-300 transform hover:scale-105 active:scale-95;
+  }
+  
+  .glass-card {
+    @apply bg-white border border-slate-200 rounded-xl p-6 hover:border-primary hover:shadow-2xl hover:shadow-slate-200/50 transition-all duration-300;
+  }
+
+  .nav-link {
+    color: var(--color-app-dark);
+    @apply hover:text-primary transition-colors cursor-pointer font-black uppercase tracking-wider text-sm;
+  }
+
+  .marathi-font {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+::-webkit-scrollbar-thumb {
+  background: #E41B13;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1A1A1A;
+}
